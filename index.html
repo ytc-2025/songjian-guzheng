@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182720">
+  <meta name="description" content="一张可以多指拨弦、划弦扫奏的 21 弦古筝，适合 iPad 横屏。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="松间古筝">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./audio.js"></script>
+  <script defer src="./app.js"></script>
+  <title>松间古筝</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="seal" aria-hidden="true">筝</span>
+        <div><p class="overline">松间 · 拨弦练习</p><h1>松间古筝</h1></div>
+      </div>
+      <div class="controls">
+        <label class="volume"><span>音量</span><input id="volume" type="range" min="0" max="100" value="72"></label>
+        <button class="toggle" id="labels" type="button" aria-pressed="true">弦号</button>
+      </div>
+    </header>
+    <div class="instrument-header">
+      <div class="tuning"><span class="dot" aria-hidden="true"></span><span>D 调 · 21 弦</span></div>
+      <div class="gesture-hint">轻点拨弦 · 滑动扫弦</div>
+      <div id="readout" class="readout" aria-hidden="true">等待拨弦</div>
+    </div>
+    <section class="instrument" aria-label="古筝琴面">
+      <div class="rails" aria-hidden="true"></div>
+      <div class="strings" id="strings" role="group" aria-label="21 根琴弦"></div>
+      <div class="gate" id="gate">
+        <div class="gate-card">
+          <div class="gate-mark" aria-hidden="true">♫</div>
+          <h2>指尖一拨，弦就会响</h2>
+          <p id="audio-message">轻点琴弦，或用手指滑过多根弦。<br>多根手指可以同时弹奏。</p>
+          <button type="button" id="start">开始弹奏 <span aria-hidden="true">→</span></button>
+          <noscript><p>需要启用 JavaScript 才能弹奏。</p></noscript>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <span class="portrait-hint">横过 iPad，琴弦会更长。</span>
+      <span class="landscape-hint">上方是低音，下方是高音。</span>
+      <span>D 调五声音阶 · 合成音色</span>
+    </footer>
+  </main>
+</body>
+</html>
